@@ -4,22 +4,23 @@ AI-powered video dubbing for Windows 10/11 x64.
 
 **[Download the latest DubX release](https://github.com/LyakrisaXolbor/Dub-X/releases/latest)**
 
-## Установка
+## Установка (v0.6.3 и новее)
 
-1. Скачайте `DubX-Bootstrapper.exe` из последнего релиза и запустите его. Поле GitHub token оставьте пустым.
-2. Установщик подготовит Python 3.12, Node.js, FFmpeg, PyTorch, Whisper, Demucs и CAM++. Будет создан ярлык DubX Launcher.
-3. В настройках DubX подключите собственный Fish Audio и авторизуйте WorkBuddy/DeepSeek. После этого можно обрабатывать видео.
+1. Скачайте `DubX-Bootstrapper.exe` из последнего стабильного релиза версии 0.6.3 или новее. Сверьте SHA-256 по `SHA256SUMS.txt`. Если опубликована только более старая версия, не используйте её для новой установки.
+2. Запустите EXE и нажмите «Установить DubX». GitHub token оставьте пустым. Установщик использует обычные программы Windows, WinGet и Python, без запуска PowerShell-скриптов и без изменения политики ExecutionPolicy.
+3. Установщик проверит Python 3.12 x64, Node.js, shared FFmpeg, PyTorch, декодирование аудио и подготовку моделей Whisper, Demucs, CAM++. В конце создаст ярлык и откроет DubX.
+4. Для подключения WorkBuddy откройте настройки лаунчера и авторизуйте собственный аккаунт. В веб-интерфейсе выберите DeepSeek или Tencent Hy4 Flash и добавьте собственный ключ Fish Audio.
 
-Для установки через ИИ-агента с доступом к вашему компьютеру достаточно попросить: «Установи DubX из https://github.com/LyakrisaXolbor/Dub-X по инструкции AGENTS.md». Агент может использовать [Install-DubX.ps1](Install-DubX.ps1).
+Если установка 0.6.2 уже прервалась, выберите отдельную новую папку (например, `%LOCALAPPDATA%\Programs\DubX-063`), сохранив старые файлы. Не удаляйте существующие проекты, ключи или рабочую установку. Для обычных обновлений используйте лаунчер.
 
-Обновления доступны через лаунчер без GitHub-токена. Настройки и проекты сохраняются.
+Для ИИ-агента: «Установи DubX из https://github.com/LyakrisaXolbor/Dub-X по инструкции AGENTS.md». Не требуется передавать архивы, GitHub-токены или чужие ключи.
 
 ## Installation (English)
 
-Download the native bootstrapper from Releases, or follow [AGENTS.md](AGENTS.md) for AI-assisted installation. Internet access, Windows x64, and sufficient disk space for model downloads are required. NVIDIA CUDA acceleration is recommended; CPU fallback is supported. Your own Fish Audio credentials and WorkBuddy/DeepSeek authorization are needed.
+Use the native bootstrapper from a stable release v0.6.3 or newer. Follow [AGENTS.md](AGENTS.md). PowerShell scripts are no longer required for the native installation and WorkBuddy connection. Internet access, Windows x64, WinGet, and sufficient disk space for model downloads are required. Respect Windows application-control policies and any administrator approval prompts.
 
 ## Verification and limitations
 
-v0.6.2 passed an extracted-package runtime smoke test with an existing Python runtime, and an updater preservation test. A full installation on a separate clean Windows PC has not yet been verified. The native EXE is unsigned. Do not disable Windows security tools or bypass security warnings.
+The native executable is unsigned. Do not disable Windows security tools or change the execution policy to install DubX. The package is checked against the installer requirements. A complete installation on a separate clean Windows PC has not yet been verified. Your own provider authorization is required.
 
-The release contains the compiled application and licensed third-party components, not developer account credentials or personal data. The development repository is separate.
+The distribution contains compiled application code and licensed third-party components, not developer account credentials or personal data.
