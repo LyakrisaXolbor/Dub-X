@@ -1,0 +1,10 @@
+{
+  "version": "0.6.3",
+  "channel": "stable",
+  "package_url": "https://github.com/LyakrisaXolbor/Dub-X/releases/download/v0.6.3/youdub-0.6.3.zip",
+  "package_asset_name": "youdub-0.6.3.zip",
+  "bootstrapper_asset_name": "DubX-Bootstrapper.exe",
+  "sha256": "b4a03f99e7c29bee6d80287cfefc3ebb0a305c86d467dfa97ae7c51b1d929402",
+  "launcher_schema": 1,
+  "notes": "Native Windows installer without PowerShell, runtime smoke check, provider key reveal/copy and Tencent Hy4 Flash."
+}
