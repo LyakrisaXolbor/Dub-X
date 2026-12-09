@@ -45,10 +45,10 @@ jobs:
               names = z.namelist()
               assert 'backend/app/main.pyc' in names and 'backend/app/main.py' not in names
               assert 'launcher/DubX.Bootstrapper.exe' in names
+              assert all(n in names for n in ('scripts/smoke-python-runtime.py','scripts/prepare-dubx-models.py','scripts/connect-workbuddy.py','requirements-core.txt','requirements-pytorch-cu128.txt','requirements-pytorch-cpu.txt'))
               assert '.env' not in names and not any(n.startswith(('data/','workfolder/','.runtime/','.venv/','.git/')) for n in names)
               with z.open('launcher/DubX.Bootstrapper.exe') as src, (out/'DubX-Bootstrapper.exe').open('wb') as dst: shutil.copyfileobj(src,dst)
           shutil.copyfile(payload/'manifest.json', out/'manifest.json')
-          shutil.copyfile('Install-DubX.ps1', out/'Install-DubX.ps1')
           with (out/'SHA256SUMS.txt').open('w', encoding='utf-8') as checks:
               for p in sorted(out.iterdir()):
                   if p.name == 'SHA256SUMS.txt': continue
@@ -67,4 +67,4 @@ jobs:
           version="${tag#v}"
           target="$(git ls-remote origin refs/heads/main | cut -f1)"
           [[ "$target" =~ ^[a-f0-9]{40}$ ]]
-          gh release create "$tag" "release/youdub-${version}.zip" release/manifest.json release/DubX-Bootstrapper.exe release/Install-DubX.ps1 release/SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target "$target" --title "DubX $version" --notes-file release-payload/RELEASE-NOTES.md --latest
+          gh release create "$tag" "release/youdub-${version}.zip" release/manifest.json release/DubX-Bootstrapper.exe release/SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target "$target" --title "DubX $version" --notes-file release-payload/RELEASE-NOTES.md --latest
