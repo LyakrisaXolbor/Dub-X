@@ -1,13 +1,12 @@
-# Installing DubX
+# DubX installation instructions for AI assistants
 
-This repository distributes Windows x64 releases of DubX. Install only at the user's request and on their authorized computer.
+Install only on the user's authorized Windows x64 computer, when explicitly requested.
 
-1. Open https://github.com/LyakrisaXolbor/Dub-X/releases/latest and confirm a published release exists. If it does not, report that distribution is not ready.
-2. Read the release notes and manifest.json. Download the matching official ZIP and verify its SHA-256 against the manifest before extraction. Stop on mismatch. Never disable security software or bypass OS security warnings.
-3. Extract into a temporary directory, inspect the included installation instructions, and use the provided installer. Do not copy existing developer files or credentials. Preserve existing user installations; use their launcher for upgrades.
-4. Check Python 3.12, Node.js, FFmpeg and PyTorch installation results. Verify GPU compatibility, required model availability, and the launcher shortcut. If a dependency fails, report it rather than claiming success.
-5. Verify the local UI and backend health at http://127.0.0.1:3000/api/health. Keep the desktop service bound to loopback. Do not enable external tunnels by default.
-6. Ask the user to enter their own Fish Audio credentials and authorize WorkBuddy or configure a supported DeepSeek provider. Never request that secrets be pasted into chat.
-7. Report verified results and any remaining setup. A regular chat without access to the user's computer cannot execute the installation.
+1. Read the official latest release at https://github.com/LyakrisaXolbor/Dub-X/releases/latest. Check that the release is stable and has `manifest.json`, `SHA256SUMS.txt`, `Install-DubX.ps1`, the ZIP package and `DubX-Bootstrapper.exe`.
+2. Download `Install-DubX.ps1` from that release and verify its SHA-256 against `SHA256SUMS.txt`. Inspect the script before running it. Run the provided script using PowerShell (for example, `powershell.exe -NoProfile -File .\Install-DubX.ps1`). The default installation directory is `%LOCALAPPDATA%\Programs\DubX`. Do not bypass OS security policy or disable security software; use the native bootstrapper or request the user's authorization if needed. No GitHub token is required.
+3. The script downloads the official package, verifies its SHA-256, installs missing system and Python dependencies, prepares Whisper, Demucs and CAM++, creates the shortcut and starts the launcher. Allow the installer to finish; report errors accurately. Do not overwrite an existing working installation. For existing installs, use Launcher updates. A partially completed scripted installation can be retried using the same installer.
+4. Verify the local UI and backend at http://127.0.0.1:3000/api/health and check that DubX Launcher is installed. The application's desktop service must remain loopback-only; do not enable external tunnels.
+5. The user must enter their own Fish Audio credentials and authorize WorkBuddy, or configure a supported DeepSeek provider. Never ask the user to paste keys or tokens into chat, or transfer developer credentials. Report that account authorization remains necessary if it has not been completed.
+6. Report the installed version, actual dependency and model preparation results, and any remaining setup. Do not claim a full fresh-PC installation was verified unless it was actually completed. A chat without access to the user's computer cannot install software.
 
-Do not install from the private development repository or unrelated mirrors. Public release availability is not yet confirmed.
+Only use the official public distribution repository. The native EXE is not code-signed. The initial release passed a smoke test with an existing Python environment; an independent clean Windows installation remains unverified.
