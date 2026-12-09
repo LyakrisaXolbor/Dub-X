@@ -1,0 +1,70 @@
+name: Publish verified Windows distribution
+on:
+  push:
+    branches: ['release-staging-v*']
+permissions:
+  contents: write
+concurrency:
+  group: publish-${{ github.ref_name }}
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Reassemble and verify public package
+        env:
+          RELEASE_BRANCH: ${{ github.ref_name }}
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, re, shutil, zipfile
+          from pathlib import Path
+          branch = os.environ['RELEASE_BRANCH']
+          m = re.fullmatch(r'release-staging-v(\d+\.\d+\.\d+)', branch)
+          assert m, 'Unexpected staging branch'
+          version = m.group(1)
+          payload = Path('release-payload')
+          manifest = json.loads((payload/'manifest.json').read_text(encoding='utf-8'))
+          name = f'youdub-{version}.zip'
+          assert manifest['version'] == version and manifest['package_asset_name'] == name
+          assert manifest['package_url'] == f'https://github.com/LyakrisaXolbor/Dub-X/releases/download/v{version}/{name}'
+          assert re.fullmatch(r'[0-9a-f]{64}', manifest['sha256'])
+          parts = sorted(payload.glob('archive.part-*'))
+          assert parts and [p.name for p in parts] == [f'archive.part-{i:04d}' for i in range(len(parts))]
+          out = Path('release'); out.mkdir()
+          archive = out/name
+          with archive.open('wb') as dst:
+              for p in parts:
+                  with p.open('rb') as src: shutil.copyfileobj(src, dst)
+          with archive.open('rb') as f: assert hashlib.file_digest(f,'sha256').hexdigest() == manifest['sha256'], 'ZIP SHA256 mismatch'
+          with zipfile.ZipFile(archive) as z:
+              assert z.testzip() is None, 'ZIP integrity check failed'
+              names = z.namelist()
+              assert 'backend/app/main.pyc' in names and 'backend/app/main.py' not in names
+              assert 'launcher/DubX.Bootstrapper.exe' in names
+              assert '.env' not in names and not any(n.startswith(('data/','workfolder/','.runtime/','.venv/','.git/')) for n in names)
+              with z.open('launcher/DubX.Bootstrapper.exe') as src, (out/'DubX-Bootstrapper.exe').open('wb') as dst: shutil.copyfileobj(src,dst)
+          shutil.copyfile(payload/'manifest.json', out/'manifest.json')
+          shutil.copyfile('Install-DubX.ps1', out/'Install-DubX.ps1')
+          with (out/'SHA256SUMS.txt').open('w', encoding='utf-8') as checks:
+              for p in sorted(out.iterdir()):
+                  if p.name == 'SHA256SUMS.txt': continue
+                  with p.open('rb') as f: digest=hashlib.file_digest(f,'sha256').hexdigest()
+                  checks.write(f'{digest}  {p.name}\n')
+          print('Verified release', version, manifest['sha256'])
+          PY
+      - name: Publish stable release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_BRANCH: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          tag="${RELEASE_BRANCH#release-staging-}"
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          version="${tag#v}"
+          target="$(git ls-remote origin refs/heads/main | cut -f1)"
+          [[ "$target" =~ ^[a-f0-9]{40}$ ]]
+          gh release create "$tag" "release/youdub-${version}.zip" release/manifest.json release/DubX-Bootstrapper.exe release/Install-DubX.ps1 release/SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target "$target" --title "DubX $version" --notes-file release-payload/RELEASE-NOTES.md --latest
