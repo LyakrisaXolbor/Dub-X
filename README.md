@@ -1,19 +1,25 @@
 # DubX
 
-AI-powered video dubbing for Windows 10/11 x64. Translate dialogue, synthesize speech with Fish Audio, and assemble a dubbed video.
+AI-powered video dubbing for Windows 10/11 x64.
 
-## Distribution status
+**[Download the latest DubX release](https://github.com/LyakrisaXolbor/Dub-X/releases/latest)**
 
-The first public release is being prepared. **Do not install until a published release with an installer and verified SHA-256 manifest appears.** The private development repository is separate.
+## Установка
 
-[Official releases](https://github.com/LyakrisaXolbor/Dub-X/releases)
+1. Скачайте `DubX-Bootstrapper.exe` из последнего релиза и запустите его. Поле GitHub token оставьте пустым.
+2. Установщик подготовит Python 3.12, Node.js, FFmpeg, PyTorch, Whisper, Demucs и CAM++. Будет создан ярлык DubX Launcher.
+3. В настройках DubX подключите собственный Fish Audio и авторизуйте WorkBuddy/DeepSeek. После этого можно обрабатывать видео.
 
-## Installation with an AI assistant
+Для установки через ИИ-агента с доступом к вашему компьютеру достаточно попросить: «Установи DubX из https://github.com/LyakrisaXolbor/Dub-X по инструкции AGENTS.md». Агент может использовать [Install-DubX.ps1](Install-DubX.ps1).
 
-Ask an assistant with authorized access to your Windows computer to install DubX from this repository. Follow [AGENTS.md](AGENTS.md). A normal chat without local computer access cannot install software.
+Обновления доступны через лаунчер без GitHub-токена. Настройки и проекты сохраняются.
 
-## Requirements
+## Installation (English)
 
-Windows x64, Internet access, sufficient disk space for Python, PyTorch and speech models, and your own Fish Audio credentials. DeepSeek access or WorkBuddy browser authorization is required for automatic translation. NVIDIA GPU acceleration is recommended; CPU mode is available. The installation must never copy someone else's keys or accounts.
+Download the native bootstrapper from Releases, or follow [AGENTS.md](AGENTS.md) for AI-assisted installation. Internet access, Windows x64, and sufficient disk space for model downloads are required. NVIDIA CUDA acceleration is recommended; CPU fallback is supported. Your own Fish Audio credentials and WorkBuddy/DeepSeek authorization are needed.
 
-Updates will use this public release repository without requiring a GitHub access token. No personal configuration, task history, or development Git history is distributed.
+## Verification and limitations
+
+v0.6.2 passed an extracted-package runtime smoke test with an existing Python runtime, and an updater preservation test. A full installation on a separate clean Windows PC has not yet been verified. The native EXE is unsigned. Do not disable Windows security tools or bypass security warnings.
+
+The release contains the compiled application and licensed third-party components, not developer account credentials or personal data. The development repository is separate.
