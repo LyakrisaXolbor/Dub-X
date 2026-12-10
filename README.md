@@ -15,6 +15,12 @@ AI-powered video dubbing for Windows 10/11 x64.
 
 Для ИИ-агента: «Установи DubX из https://github.com/LyakrisaXolbor/Dub-X по инструкции AGENTS.md». Не требуется передавать архивы, GitHub-токены или чужие ключи.
 
+## Обновление установленного DubX
+
+Откройте DubX Launcher, дождитесь завершения активных задач, нажмите «Проверить обновления» и подтвердите установку новой версии. Повторно скачивать Bootstrapper или создавать новый каталог не нужно. Ключи, история задач, медиа, Python-окружение и модели сохраняются. При первом обновлении лаунчер может выполнить стандартную проверку Python-зависимостей.
+
+В версии 0.6.4 и новее доступен адаптивный размер пакета перевода. Если в предыдущей версии был сохранён ручной лимит, выберите «Авто (до 150 реплик)» в веб-настройках. Фановый дубляж включается отдельно для каждой новой задачи.
+
 ## Installation (English)
 
 Use the native bootstrapper from a stable release v0.6.3 or newer. Follow [AGENTS.md](AGENTS.md). PowerShell scripts are no longer required for the native installation and WorkBuddy connection. Internet access, Windows x64, WinGet, and sufficient disk space for model downloads are required. Respect Windows application-control policies and any administrator approval prompts.
