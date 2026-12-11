@@ -1,0 +1,10 @@
+{
+  "version": "0.8.6",
+  "channel": "stable",
+  "package_url": "https://github.com/LyakrisaXolbor/Dub-X/releases/download/v0.8.6/youdub-0.8.6.zip",
+  "package_asset_name": "youdub-0.8.6.zip",
+  "bootstrapper_asset_name": "DubX-Bootstrapper.exe",
+  "sha256": "67e2b45cc42e008e29b37a909f54f63af551d0515a34ff550f64d3a866701219",
+  "launcher_schema": 1,
+  "notes": "Optional Voice Casting pause before Fish S3: labeled characters with relationships, original voice previews, per-role Fish library IDs or auto-cloning, safe confirmation and resume without retranslation. All 0.8.5 speaker/timing improvements retained."
+}
