@@ -1,0 +1,10 @@
+{
+  "version": "0.8.7",
+  "channel": "stable",
+  "package_url": "https://github.com/LyakrisaXolbor/Dub-X/releases/download/v0.8.7/youdub-0.8.7.zip",
+  "package_asset_name": "youdub-0.8.7.zip",
+  "bootstrapper_asset_name": "DubX-Bootstrapper.exe",
+  "sha256": "afe677a9ff528c1f7977d3397b929da9a7a1ce0e261a1584a7b1d486179064e1",
+  "launcher_schema": 1,
+  "notes": "English-to-Russian video dubbing (en-ru) from YouTube and local MP4, with bilingual-aware DeepSeek translation, parody screenplay review, voice casting, Fish S3, subtitles and elastic timing. Chinese modes unchanged; all 0.8.6 improvements retained."
+}
