@@ -1,0 +1,10 @@
+{
+  "version": "0.8.9",
+  "channel": "stable",
+  "package_url": "https://github.com/LyakrisaXolbor/Dub-X/releases/download/v0.8.9/youdub-0.8.9.zip",
+  "package_asset_name": "youdub-0.8.9.zip",
+  "bootstrapper_asset_name": "DubX-Bootstrapper.exe",
+  "sha256": "f5f54e70d7e0ffd73a9f8680f343d53dc7c6b2733f2e505076d35bddbf053b9e",
+  "launcher_schema": 1,
+  "notes": "Task controls: safe Stop, Resume, Delete from task history and details. In-progress work stops cooperatively, preserving cached completed stages and Fish clips, with guarded deletion and start/stop race protection. Existing bilingual dubbing unchanged."
+}
