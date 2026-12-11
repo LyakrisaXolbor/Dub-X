@@ -53,8 +53,8 @@ function Find-InstallRoot {
         }
     }
     $base = Join-Path $env:LOCALAPPDATA 'Programs'
-    $candidates = @('DubX-063', 'DubX') | ForEach-Object { Join-Path $base $_ } |
-        Where-Object { Valid-Installation $_ }
+    $candidates = @(@('DubX-063', 'DubX') | ForEach-Object { Join-Path $base $_ } |
+        Where-Object { Valid-Installation $_ })
     if ($candidates.Count -eq 1) { return [IO.Path]::GetFullPath($candidates[0]) }
     if ($candidates.Count -gt 1) {
         throw ('Several installations found: ' + ($candidates -join ', ') +
@@ -179,12 +179,12 @@ try {
     Stop-InstallProcesses $root
 
     $launch = Join-Path $root 'launcher\DubX.Launcher.exe'
-    $arguments = @('--pid','2147483647','--root',"$root",
-                   '--archive',"$zipPath",'--sha256',"$($manifest.sha256)",
-                   '--apply')
-    if (-not $NoRestart) { $arguments += @('--launcher',"$launch") }
+    $arguments = '--pid 2147483647 --root "{0}" --archive "{1}" --sha256 {2} --apply' -f $root, $zipPath, $manifest.sha256
+    if (-not $NoRestart) { $arguments += (' --launcher "{0}"' -f $launch) }
     Report 'Applying transactional updater; this may also validate Python dependencies...'
-    $process = Start-Process -FilePath $updaterFile -ArgumentList $arguments -Wait -PassThru -NoNewWindow
+    $process = Start-Process -FilePath $updaterFile -ArgumentList $arguments -PassThru -NoNewWindow
+    # Wait only for the updater itself: its child launcher stays open after success.
+    $process.WaitForExit()
     if ($process.ExitCode -ne 0) {
         throw "Updater failed with exit code $($process.ExitCode). See $LogPath and $root\.runtime\launcher\updater.log"
     }
