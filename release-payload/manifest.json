@@ -1,0 +1,10 @@
+{
+  "version": "0.8.8",
+  "channel": "stable",
+  "package_url": "https://github.com/LyakrisaXolbor/Dub-X/releases/download/v0.8.8/youdub-0.8.8.zip",
+  "package_asset_name": "youdub-0.8.8.zip",
+  "bootstrapper_asset_name": "DubX-Bootstrapper.exe",
+  "sha256": "6391cbb965f03fbdb5f0eda3801758e2413187ef31bbffe2d5235b27c46d08cc",
+  "launcher_schema": 1,
+  "notes": "Mixed Chinese + English to Russian (mixed-ru) with per-scene Whisper language auto-detection, independent Qwen3-ASR language review, source-aware Russian translation, expressive Fish S3 voice casting and elastic timing. English-only and Chinese-only modes retained."
+}
